@@ -1,0 +1,12 @@
+.admin-input {
+  width: 100%;
+  background: #0A0A0B;
+  border: 1px solid #26262E;
+  border-radius: 2px;
+  padding: 0.7rem 0.9rem;
+  color: #F4F4F5;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.admin-input:focus { border-color: #BBFF00; }

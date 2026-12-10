@@ -1,0 +1,241 @@
+{
+  "project_title": "Fabons — Graphic Design & Typeface Designer Portfolio",
+  "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 5: LUXURY DARK",
+  "theme": "Gelap & Bold (Deep Obsidian Noir, Matte Charcoal, Bone White, Electric Acid Flame Accent)",
+  "persona_tone": "Awwwards-level cinematic editorial, brutalist precision, typography-first, obsessive craftsmanship, gallery exhibition feel",
+  "target_audience": "Global creative directors, brand agencies, foundry commissioners, font buyers, marketplace collectors, Indonesian & international high-ticket clients",
+  "typography": {
+    "font_family_recommendation": {
+      "display_heading": "Syne, Cabinet Grotesk, or Clash Display (fallback to Bebas Neue / Anton / Georgia / system-ui)",
+      "mono_accent": "JetBrains Mono, Roboto Mono, or monospace (for labels, metrics, glyph tags)",
+      "body": "Plus Jakarta Sans, DM Sans, or General Sans (clean geometric sans with high legibility)"
+    },
+    "google_fonts_cdn_link": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap",
+    "hierarchy": {
+      "hero_title": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter uppercase leading-[0.95]",
+      "section_heading": "text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight uppercase leading-tight",
+      "subsection_heading": "text-xl sm:text-2xl font-bold tracking-tight",
+      "card_title": "text-lg sm:text-xl font-bold tracking-tight",
+      "body_text": "text-sm sm:text-base leading-relaxed text-zinc-400",
+      "eyebrow_label": "text-xs font-mono tracking-[0.25em] uppercase text-zinc-500 font-semibold"
+    }
+  },
+  "colors": {
+    "background_primary": "#0A0A0B",
+    "background_secondary": "#111114",
+    "background_surface": "#16161A",
+    "background_surface_elevated": "#1C1C22",
+    "border_subtle": "#26262E",
+    "border_bright": "#3F3F46",
+    "text_primary": "#F4F4F5",
+    "text_secondary": "#A1A1AA",
+    "text_muted": "#71717A",
+    "accent_electric": "#FF3E00",
+    "accent_electric_hover": "#FF5722",
+    "accent_acid_lime": "#D4FF00",
+    "overlay_glass": "rgba(10, 10, 11, 0.75)",
+    "glass_border": "rgba(255, 255, 255, 0.08)"
+  },
+  "layout_and_grids": {
+    "mode": "MODE A: THE TETRIS GRID + Swiss Asymmetry",
+    "container_padding": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_vertical_spacing": "py-20 sm:py-28 lg:py-36",
+    "grid_structure": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 sm:gap-8",
+    "bento_span_rules": {
+      "the_hero_work": "col-span-full md:col-span-8 lg:col-span-8 row-span-2",
+      "the_tall_specimen": "col-span-full md:col-span-4 lg:col-span-4 row-span-2",
+      "the_square_box": "col-span-full md:col-span-4 lg:col-span-4 row-span-1",
+      "the_wide_banner": "col-span-full md:col-span-8 lg:col-span-8 row-span-1",
+      "the_stat_filler": "col-span-full md:col-span-4 lg:col-span-4"
+    }
+  },
+  "visual_enhancers": {
+    "subtle_grain": "CSS SVG feTurbulence or inline radial scanline texture for tactile editorial print feel",
+    "borders": "1px solid #26262E with hover illumination transition",
+    "custom_badges": "pill mono tags with font weight and category specs (e.g. [DISPLAY SERIF] • [18 STYLES] • [VARIABLE])",
+    "kinetic_marquee": "Editorial slow ribbon with low contrast and ultra-wide gaps (`gap-24`)",
+    "interactive_type_tester": "Hero/specimen interactive live typing test area where visitors can type their own text to test Fabons font glyphs, font size slider, and font weight preview"
+  },
+  "key_components": [
+    {
+      "name": "NavigationHeader",
+      "file_path": "/app/frontend/src/components/NavigationHeader.js",
+      "description": "Sticky crystal glass nav with custom SVG Fabons wordmark logo, nav links (Works, About, Type Specimen, Marketplaces, Contact), Admin access key icon trigger, and 'Hire Fabons' CTA button with data-testid attributes."
+    },
+    {
+      "name": "KineticHero",
+      "file_path": "/app/frontend/src/components/KineticHero.js",
+      "description": "Bold hero with masked line-by-line reveal animation using Framer Motion. Giant display title: 'FABONS / SHAPING LETTERS & VISUAL ANOMALIES'. Features live interactive Font Specimen tester, subtitle, quick stats (10+ Custom Typefaces, 120+ Identity Works), and quick CTAs."
+    },
+    {
+      "name": "EditorialMarquee",
+      "file_path": "/app/frontend/src/components/EditorialMarquee.js",
+      "description": "Slow, elegant editorial stream with phrases: 'TYPEFACE DESIGN • BRAND ARCHITECTURE • EXPERIMENTAL GLYPHS • CUSTOM LETTERING • EDITORIAL POSTERS • OPENTYPE SPECIALIST'."
+    },
+    {
+      "name": "WorksGallery",
+      "file_path": "/app/frontend/src/components/WorksGallery.js",
+      "description": "Asymmetric Bento portfolio showcase. Category filters: 'All', 'Typeface', 'Branding', 'Poster & Print', 'Packaging'. Live preview modal upon clicking any card with full description, client info, release year, tags, and external buy/view link."
+    },
+    {
+      "name": "AboutProfile",
+      "file_path": "/app/frontend/src/components/AboutProfile.js",
+      "description": "About section highlighting Fabons (Graphic Designer & Typeface Designer from Indonesia). Features studio portrait, biography in dual English & Indonesian feel, design philosophy, toolstack/specialties, and metrics."
+    },
+    {
+      "name": "MarketplaceSection",
+      "file_path": "/app/frontend/src/components/MarketplaceSection.js",
+      "description": "High-impact 4-card interactive marketplace showcase: Behance (Portfolio & Case Studies), Dribbble (Shots & WIP), Fiverr (Custom Design & Type Orders), Creative Market (Font Licenses & Templates). Each with custom icons, badge, and outbound links."
+    },
+    {
+      "name": "TypeTesterInteractive",
+      "file_path": "/app/frontend/src/components/TypeTesterInteractive.js",
+      "description": "Interactive Type Playground showcasing Fabons proprietary typefaces (e.g. 'Fabons Vanguard', 'Vektor Grotesk', 'Obsidian Mono') with live text input, letter-spacing, size sliders, and glyph inspection."
+    },
+    {
+      "name": "ContactSection",
+      "file_path": "/app/frontend/src/components/ContactSection.js",
+      "description": "Direct contact hub featuring Email (khalifabdil9@gmail.com), WhatsApp (08990118700 / +628990118700), Instagram (@fab.ons), and interactive inquiry message form."
+    },
+    {
+      "name": "AdminPortalModal",
+      "file_path": "/app/frontend/src/components/AdminPortalModal.js",
+      "description": "Admin panel with password authentication, CRUD interface for artworks: Add, Edit, Delete artworks, category selector, image upload (URL or base64 preview), marketplace link, and live state sync with localStorage + backend API fallback."
+    },
+    {
+      "name": "ProjectDetailModal",
+      "file_path": "/app/frontend/src/components/ProjectDetailModal.js",
+      "description": "Full-bleed detail modal for selected artwork showing high-res artwork preview, typographic specimen attributes, challenge & outcome, release year, and direct marketplace button."
+    },
+    {
+      "name": "Footer",
+      "file_path": "/app/frontend/src/components/Footer.js",
+      "description": "Editorial monolithic footer with massive 'FABONS' outline type watermark, copyright, time in Jakarta (WIB GMT+7 live clock), social coordinates, and back to top."
+    }
+  ],
+  "image_urls": [
+    {
+      "category": "hero_and_typography_specimen",
+      "url": "https://images.unsplash.com/photo-1610454059909-f9a5a6eb4e58?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHx0eXBvZ3JhcGh5JTIwcG9zdGVyJTIwZ3JhcGhpYyUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Black, white and red typographic matrix specimen with high-contrast letters A-Z (Fabons Vanguard Typeface)"
+    },
+    {
+      "category": "branding_identity_works",
+      "url": "https://images.unsplash.com/photo-1658863025658-4a259cc68fc9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxicmFuZGluZyUyMHBhY2thZ2luZyUyMGVkaXRvcmlhbCUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Editorial brand books and paper sample brochures on white surface (Atelier Identity System)"
+    },
+    {
+      "category": "editorial_poster_art",
+      "url": "https://images.unsplash.com/photo-1513909894411-7d7e04c28ecd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHx0eXBvZ3JhcGh5JTIwcG9zdGVyJTIwZ3JhcGhpYyUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Vibrant typographic letterform art poster with layered colors and geometric serif curve"
+    },
+    {
+      "category": "packaging_and_print",
+      "url": "https://images.unsplash.com/photo-1617050318658-a9a3175e34cb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxicmFuZGluZyUyMHBhY2thZ2luZyUyMGVkaXRvcmlhbCUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Minimal monochrome bespoke packaging box with high-precision typography"
+    },
+    {
+      "category": "custom_typeface_showcase",
+      "url": "https://images.unsplash.com/photo-1581080247486-57989c1f14ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHx0eXBvZ3JhcGh5JTIwcG9zdGVyJTIwZ3JhcGhpYyUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Letterpress Buchdruck typography book specimen with tactile ink print texture"
+    },
+    {
+      "category": "editorial_specimen_spread",
+      "url": "https://images.unsplash.com/photo-1655156871717-ccda8ae8274c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwzfHxicmFuZGluZyUyMHBhY2thZ2luZyUyMGVkaXRvcmlhbCUyMGRlc2lnbnxlbnwwfHx8fDE3OTY4Njg5ODV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Minimal editorial layout spread with typographic diagrams and geometric grid illustration"
+    },
+    {
+      "category": "designer_profile_portrait",
+      "url": "https://images.unsplash.com/photo-1764179627974-25d96c2a1e97?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxkZXNpZ25lciUyMHBvcnRyYWl0JTIwc3R1ZGlvJTIwZGFya3xlbnwwfHx8fDE3OTY4Njg5ODl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Moody, high-contrast dark studio portrait of designer Fabons with architectural sunglasses on black backdrop"
+    }
+  ],
+  "motion_and_interactions": {
+    "libraries": ["framer-motion", "lucide-react"],
+    "hero_masked_reveal": "Masked translateY container: overflow-hidden on lines with staggerChildren: 0.15, duration: 0.9s, ease: [0.16, 1, 0.3, 1]",
+    "hover_states": "Hovering on artwork cards reveals an orange/flame accent glow border, image scales 1.04x gently, with metadata pill sliding in",
+    "marquee_speed": "Continuous infinite linear drift with CSS keyframe marquee at 40s per cycle to feel graceful and unhurried",
+    "parallax_or_3d_moment": "3D subtle tilt effect on the Hero Featured Specimen card with spring physics on mouse move",
+    "type_tester": "Real-time keyup reactive rendering where the display card updates instantly as the user types"
+  },
+  "admin_panel_specs": {
+    "default_password": "fabons-studio-2025",
+    "auth_storage_key": "fabons_admin_auth",
+    "data_storage_key": "fabons_artworks_data",
+    "features": [
+      "Secure password gate modal",
+      "Add new artwork: Title, Category (Typeface, Branding, Poster, Packaging), Year, Client/Project, Image URL or File Upload preview, Marketplace link (Behance, Dribbble, Fiverr, Creative Market), Tags, Description",
+      "Edit existing artwork details",
+      "Delete artwork confirmation",
+      "Reset to curated default showcase button if needed",
+      "Immediate reactive update across the gallery and filters"
+    ]
+  },
+  "marketplace_platforms": [
+    {
+      "name": "Behance",
+      "handle": "behance.net/fabons",
+      "description": "Deep-dive case studies, typographic process breakdowns, and brand identity systems.",
+      "url": "https://www.behance.net",
+      "badge": "Case Studies",
+      "color": "#0057FF"
+    },
+    {
+      "name": "Dribbble",
+      "handle": "dribbble.com/fabons",
+      "description": "Visual experiments, in-progress glyph studies, vector explorations, and poster daily drops.",
+      "url": "https://dribbble.com",
+      "badge": "Work In Progress",
+      "color": "#EA4C89"
+    },
+    {
+      "name": "Fiverr",
+      "handle": "fiverr.com/fabons",
+      "description": "Direct commission services: Custom logotypes, font vectorization, bespoke display type, and visual packaging.",
+      "url": "https://www.fiverr.com",
+      "badge": "Custom Orders",
+      "color": "#1DBF73"
+    },
+    {
+      "name": "Creative Market",
+      "handle": "creativemarket.com/fabons",
+      "description": "Commercial and desktop licenses for retail typefaces, OpenType variable fonts, and design asset packs.",
+      "url": "https://creativemarket.com",
+      "badge": "Font Licenses",
+      "color": "#8B5CF6"
+    }
+  ],
+  "contact_info": {
+    "name": "Fabons",
+    "role": "Graphic Designer & Typeface Designer",
+    "email": "khalifabdil9@gmail.com",
+    "whatsapp": "08990118700",
+    "whatsapp_intl": "+628990118700",
+    "instagram": "fab.ons",
+    "location": "Indonesia (Available for Global Remote Commissions)",
+    "status": "Available for Q2/Q3 Brand & Foundry Projects"
+  },
+  "instructions_to_main_agent": [
+    "You have .js files not .tsx files. Write idiomatic clean modern React JSX (.js files).",
+    "Ensure dark mode is permanent and pristine — background #0A0A0B, text #F4F4F5, borders #26262E with electric orange/flame highlights.",
+    "In index.html or index.css, load Google Fonts: Syne, Plus Jakarta Sans, and JetBrains Mono.",
+    "Design an original geometric SVG mark for Fabons (combining an interlocking 'F' and glyph bracket) used in the header brand mark and exported/referenced as favicon.",
+    "The Hero section must feature the masked line-by-line reveal using Framer Motion with the headline: 'FABONS / SHAPING LETTERS & VISUAL ANOMALIES'.",
+    "Include an Interactive Type Tester section where users can type any sample text, adjust slider size (24px to 96px), adjust tracking, and switch between weights to showcase Fabons' identity as a genuine Typeface Designer.",
+    "Works Gallery must support filtering by All, Typeface, Branding, Poster & Print, Packaging. Clicking an artwork opens a rich Project Detail Modal with high-res visual, metadata, story, and marketplace buy button.",
+    "Marketplaces section must prominently feature all 4 requested platforms: Behance, Dribbble, Fiverr, and Creative Market with direct external links, handles, and distinctive badge tags.",
+    "Admin modal must allow password login (password: 'fabons-studio-2025' or 'admin123'), with full CRUD capability (add new artwork with image url, edit, delete) persisting to localStorage so test users can immediately add real designs.",
+    "Contact section must clearly showcase email khalifabdil9@gmail.com, WhatsApp 08990118700 (with one-click wa.me link), and Instagram @fab.ons.",
+    "Include live WIB (Jakarta GMT+7) digital studio clock in the footer for unmistakable Indonesian designer identity.",
+    "Ensure ALL interactive elements (buttons, links, inputs, tabs, modal triggers, card items) have explicit data-testid attributes (e.g. data-testid='nav-works-link', data-testid='artwork-card-1', data-testid='admin-login-button', data-testid='whatsapp-contact-button', etc.).",
+    "Header must have crystal glass background (backdrop-blur-xl bg-zinc-950/80 border-b border-zinc-800/60) — NEVER pure transparent."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "design_tone": "Cinematic dark editorial Swiss-brutalist typography portfolio. No template feel, no default SaaS look.",
+    "contrast_standards": "WCAG AA compliant text contrast. Pure white headers, muted zinc body, electric flame CTA accents.",
+    "spacing": "Generous editorial whitespace (py-24 to py-36), asymmetric bento grids with gap-6 to gap-8.",
+    "no_ai_slop": "No generic centered cards, no purple gradients (#7351B7 forbidden), no AI emojis like 🤖 or 💡.",
+    "transitions": "Specific property transitions (e.g. transition-colors duration-200, transition-transform duration-300), avoid global transition: all.",
+    "testing_readiness": "Every button, filter tab, input, modal trigger, and contact link must have kebab-case data-testid attributes."
+  }
+}
