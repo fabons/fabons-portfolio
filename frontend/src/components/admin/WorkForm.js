@@ -5,7 +5,7 @@ import { Upload, Loader2 } from "lucide-react";
 import { API, authHeaders, formatErr, imgSrc } from "@/lib/api";
 
 const CATS = ["Typeface", "Branding", "Poster", "Packaging", "Illustration"];
-const EMPTY = { title: "", category: "Branding", year: String(new Date().getFullYear()), client: "", description: "", image_url: "", price: "", discount: "", gallery: [], tags: [], link: "", featured: false, order: 0 };
+const EMPTY = { title: "", category: "Branding", year: String(new Date().getFullYear()), client: "", description: "", image_url: "", price: "", discount: "", discount_ends: "", gallery: [], tags: [], link: "", featured: false, order: 0 };
 
 const Field = ({ label, children }) => (
   <label className="block space-y-2">
@@ -77,6 +77,7 @@ export const WorkForm = ({ initial, onCancel, onSaved }) => {
         <Field label="Client"><input className="admin-input" value={f.client} onChange={set("client")} data-testid="work-client-input" /></Field>
         <Field label="Starting price (e.g. $18.00)"><input className="admin-input" value={f.price} onChange={set("price")} data-testid="work-price-input" /></Field>
         <Field label="Discount label (e.g. 30% OFF, leave empty if none)"><input className="admin-input" value={f.discount} onChange={set("discount")} data-testid="work-discount-input" /></Field>
+        <Field label="Sale ends (date & time, optional — shows a countdown)"><input type="datetime-local" className="admin-input" value={f.discount_ends ? new Date(new Date(f.discount_ends).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ""} onChange={(e) => setF({ ...f, discount_ends: e.target.value ? new Date(e.target.value).toISOString() : "" })} data-testid="work-discount-ends-input" /></Field>
         <Field label="Description"><textarea rows={4} className="admin-input" value={f.description} onChange={set("description")} data-testid="work-description-input" /></Field>
         <Field label="Tags (comma separated)"><input className="admin-input" value={f.tagsText} onChange={set("tagsText")} data-testid="work-tags-input" /></Field>
         <Field label="Link (Behance / Dribbble / etc.)"><input className="admin-input" value={f.link} onChange={set("link")} placeholder="https://" data-testid="work-link-input" /></Field>

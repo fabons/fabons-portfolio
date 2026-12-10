@@ -38,7 +38,9 @@ User choices: admin panel with password to upload/manage works; marketplaces Beh
 ## Update (2026-12-10, MyFonts)
 - Buy buttons in work modal (top + after previews) linking to each font's MyFonts collection page; titles aligned to MyFonts names (KafeBlok, Hearthbell). Wizzer has no MyFonts page (no button). Bulanara & Fabs exist on MyFonts but have no previews yet
 - Type Lab now uses owner's webfonts (KafeBlok Bold, Rimbania Black, Wizzer Display, Baskervia Serif Bold, Hearthbell Bold) stored in object storage, listed by GET /api/fonts, loaded via FontFace; import script /app/scripts/import_webfonts.py- Removed (soft-deleted) the 4 remaining sample works (Atelier Identity, Letterform Riot, Mono Box, Grid Editorial); Works now shows only the 7 typefaces- Type Lab "Get {font} on MyFonts" button for the selected font (link stored on fonts collection; hidden for Wizzer Display)- Marketplaces now: Dribbble (fabfons), Behance (khalifabdil), GraphicRiver, Gumroad, MyFonts; Fiverr & Creative Market hidden (hidden flag)
-- Starting prices (MyFonts snapshot 2026-12-10, editable in admin `price` field) on work cards, modal and Type Lab button
+- Starting prices (MyFonts snapshot 2026-12-10, editable in admin `price` field) on work cards, modal and Type Lab button- Hero featured card rotates every 4s between works marked featured (Rimbania, Valerha Serif, Wizzer, Hearthbell), pauses on hover, dots to jump
+- `discount` field (admin-editable) shown as red label on cards/modal; Rimbania = 30% OFF
+- GitHub repo fabons/fabons-portfolio updated (2nd commit, .env files excluded)- Added Bulanara (10 previews, $17.50, 30% OFF) and Fabs (11 previews, $6.30, 30% OFF) from MyFonts pages (images saved to object storage; script /app/scripts/import_myfonts.py)
 
 ## Backlog
 - P1: Real profile photo upload in About; drag-to-reorder works

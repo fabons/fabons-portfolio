@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight } from "lucide-react";
 import { EASE } from "@/components/Reveal";
 import { imgSrc } from "@/lib/api";
+import { Countdown, saleActive } from "@/components/Countdown";
 
 export const WorkModal = ({ work, onClose }) => {
   useEffect(() => {
@@ -32,7 +33,8 @@ export const WorkModal = ({ work, onClose }) => {
               <div className="md:col-span-7">
                 <p className="font-mono text-xs tracking-[0.25em] uppercase text-[#BBFF00]">{work.category}</p>
                 <h3 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight" data-testid="work-modal-title">{work.title}</h3>
-                {work.price && <p className="mt-3 font-mono text-sm text-[#BBFF00]" data-testid="work-modal-price">From {work.price} USD{work.discount && <span className="ml-3 bg-[#FF2D55] text-white font-bold px-2 py-0.5 rounded-full text-xs" data-testid="work-modal-discount">{work.discount}</span>}</p>}
+                {work.price && <p className="mt-3 font-mono text-sm text-[#BBFF00]" data-testid="work-modal-price">From {work.price} USD{saleActive(work) && <span className="ml-3 bg-[#FF2D55] text-white font-bold px-2 py-0.5 rounded-full text-xs" data-testid="work-modal-discount">{work.discount}</span>}</p>}
+                <Countdown end={work.discount_ends} testId="work-modal-countdown" className="mt-2 inline-block font-mono text-sm text-[#FF6B85]" />
                 <p className="mt-5 text-zinc-300 leading-relaxed whitespace-pre-line">{work.description}</p>
               </div>
               <div className="md:col-span-5 space-y-4 font-mono text-sm">

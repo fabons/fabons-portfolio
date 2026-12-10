@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useSc
 import { ArrowDownRight } from "lucide-react";
 import { EASE } from "@/components/Reveal";
 import { CoverImg } from "@/components/CoverImg";
+import { saleActive } from "@/components/Countdown";
 
 const LINES = [
   { t: "Shaping", c: "" },
@@ -46,7 +47,7 @@ const TiltCard = ({ works }) => {
           )}
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-        {work?.discount && (
+        {saleActive(work) && (
           <span className="absolute top-4 right-4 font-mono text-[11px] font-bold tracking-[0.15em] uppercase bg-[#BBFF00] text-black px-2.5 py-1 rounded-full" data-testid="hero-discount">{work.discount}</span>
         )}
         <div style={{ transform: "translateZ(60px)" }} className="absolute left-5 right-5 bottom-5 flex items-end justify-between">

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow, EASE } from "@/components/Reveal";
 import { WorkModal } from "@/components/WorkModal";
 import { CoverImg } from "@/components/CoverImg";
+import { Countdown, saleActive } from "@/components/Countdown";
 
 const FILTERS = ["All", "Typeface", "Branding", "Poster", "Packaging", "Illustration"];
 // 6-slot pattern that tiles a 12-col grid with no gaps
@@ -29,22 +30,25 @@ const Card = ({ w, i, last, onOpen }) => (
     )}
     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
     <div className="absolute top-4 left-4 font-mono text-[11px] tracking-[0.2em] uppercase bg-black/60 backdrop-blur px-2.5 py-1 rounded-full text-zinc-200">
-      {String(i + 1).padStart(2, "0")} — {w.category}{w.gallery?.length ? ` · ${w.gallery.length + 1} previews` : ""}
+      {String(i + 1).padStart(2, "0")} — {w.category}{w.gallery?.length ? <span className="hidden xl:inline">{` · ${w.gallery.length + 1} previews`}</span> : ""}
     </div>
-    {(w.price || w.discount) && (
-      <div className="absolute top-4 right-4 flex gap-1.5">
-        {w.discount && (
+    {(w.price || saleActive(w)) && (
+      <div className="absolute top-4 right-4 flex flex-col items-end sm:flex-row gap-1.5">
+        {saleActive(w) && (
           <span className="font-mono text-[11px] tracking-[0.15em] uppercase bg-[#FF2D55] text-white font-bold px-2.5 py-1 rounded-full" data-testid={`work-discount-${w.id}`}>{w.discount}</span>
         )}
         {w.price && (
           <span className="font-mono text-[11px] tracking-[0.15em] uppercase bg-[#BBFF00] text-black font-bold px-2.5 py-1 rounded-full" data-testid={`work-price-${w.id}`}>From {w.price}</span>
         )}
+        <Countdown end={w.discount_ends} compact testId={`work-countdown-${w.id}`}
+          className="font-mono text-[11px] tracking-[0.1em] uppercase bg-black/70 backdrop-blur text-white px-2.5 py-1 rounded-full sm:hidden" />
       </div>
     )}
     <div className="absolute left-5 right-5 bottom-5 flex items-end justify-between gap-4">
       <div>
         <h3 className="font-display text-xl sm:text-2xl font-bold leading-tight">{w.title}</h3>
         <p className="font-mono text-xs text-zinc-400 mt-1">{[w.client, w.year].filter(Boolean).join(" · ")}</p>
+        <Countdown end={w.discount_ends} compact className="hidden sm:inline-block mt-2 font-mono text-[11px] tracking-[0.1em] uppercase text-[#FF6B85]" />
       </div>
       <span className="shrink-0 grid place-items-center w-10 h-10 rounded-full bg-white text-black translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-[transform,opacity] duration-300">
         <ArrowUpRight className="w-4 h-4" />

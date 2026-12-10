@@ -166,6 +166,7 @@ class WorkIn(BaseModel):
     image_url: str = ""
     price: str = ""
     discount: str = ""
+    discount_ends: str = ""
     gallery: List[str] = []
     tags: List[str] = []
     link: str = ""
