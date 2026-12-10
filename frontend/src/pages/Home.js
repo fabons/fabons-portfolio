@@ -29,7 +29,8 @@ export default function Home() {
     fetchWorks().then(setWorks).catch(() => setWorks([]));
     fetchMarkets().then(setMarkets).catch(() => setMarkets([]));
   }, []);
-  const featured = works.find((w) => w.featured) || works[0];
+  const picked = works.filter((w) => w.featured);
+  const featured = picked.length ? picked : works.slice(0, 1);
 
   return (
     <main className="bg-[#0A0A0B] text-[#F4F4F5] overflow-x-clip">
@@ -38,7 +39,7 @@ export default function Home() {
       <Marquee />
       <Works works={works} />
       <About />
-      <TypeLab />
+      <TypeLab works={works} />
       {markets.length > 0 && <Markets markets={markets} />}
       <Contact />
     </main>

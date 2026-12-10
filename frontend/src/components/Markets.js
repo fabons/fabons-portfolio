@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow, EASE } from "@/components/Reveal";
 
-const COLORS = { behance: "#0057FF", dribbble: "#EA4C89", fiverr: "#1DBF73", creativemarket: "#8BA753" };
-const TAG = { behance: "Case Studies", dribbble: "Shots & WIP", fiverr: "Custom Order", creativemarket: "Font Licenses" };
+const COLORS = { behance: "#0057FF", dribbble: "#EA4C89", graphicriver: "#5C8F22", gumroad: "#C2338F", myfonts: "#D9001B" };
+const TAG = { behance: "Case Studies", dribbble: "Shots & WIP", graphicriver: "Envato Market", gumroad: "Direct Shop", myfonts: "Font Licenses" };
 
 export const Markets = ({ markets }) => (
   <section id="markets" className="py-24 sm:py-32 lg:py-40" data-testid="markets-section">
@@ -11,7 +11,7 @@ export const Markets = ({ markets }) => (
       <Reveal>
         <Eyebrow n="04">Marketplace</Eyebrow>
         <h2 className="mt-6 font-display text-4xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-tighter leading-[0.9]">
-          Temukan aku<br /><span className="text-outline">di mana saja.</span>
+          Find me<br /><span className="text-outline">online.</span>
         </h2>
       </Reveal>
       <div className="mt-16 border-t border-zinc-800">

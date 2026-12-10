@@ -27,6 +27,19 @@ User choices: admin panel with password to upload/manage works; marketplaces Beh
 ## Update (2026-12-10)
 - Replaced placeholder logo with owner's lime logo (/logo-mark.png, transparent; favicon.png); accent color changed from orange to logo lime #BBFF00 site-wide
 
+## Update (2026-12-10, language)
+- All site + admin copy, backend messages, sample work and marketplace text switched to English
+
+## Update (2026-12-10, fonts)
+- Imported 7 typefaces from owner's zip (Kafeblock, Rimbania, Tectonox, Valerha Serif, Wizzer, Baskervia Serif, Heartbell): cover = preview 01, rest stored in new `gallery` field and shown in the work modal
+- Admin form supports multi-upload/remove of previews; cards show full cover (contain + blurred fill)
+- Sample typeface placeholders (Vanguard Display, Buchdruck Specimen) soft-deleted; import script at /app/scripts/import_fonts.py
+
+## Update (2026-12-10, MyFonts)
+- Buy buttons in work modal (top + after previews) linking to each font's MyFonts collection page; titles aligned to MyFonts names (KafeBlok, Hearthbell). Wizzer has no MyFonts page (no button). Bulanara & Fabs exist on MyFonts but have no previews yet
+- Type Lab now uses owner's webfonts (KafeBlok Bold, Rimbania Black, Wizzer Display, Baskervia Serif Bold, Hearthbell Bold) stored in object storage, listed by GET /api/fonts, loaded via FontFace; import script /app/scripts/import_webfonts.py- Removed (soft-deleted) the 4 remaining sample works (Atelier Identity, Letterform Riot, Mono Box, Grid Editorial); Works now shows only the 7 typefaces- Type Lab "Get {font} on MyFonts" button for the selected font (link stored on fonts collection; hidden for Wizzer Display)- Marketplaces now: Dribbble (fabfons), Behance (khalifabdil), GraphicRiver, Gumroad, MyFonts; Fiverr & Creative Market hidden (hidden flag)
+- Starting prices (MyFonts snapshot 2026-12-10, editable in admin `price` field) on work cards, modal and Type Lab button
+
 ## Backlog
 - P1: Real profile photo upload in About; drag-to-reorder works
 - P2: Contact form to email (Resend); multiple images per project; SEO/OG images

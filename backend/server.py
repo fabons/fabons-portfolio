@@ -126,7 +126,7 @@ async def login(body: LoginIn, request: Request, response: Response):
     if attempt and attempt.get("count", 0) >= 5:
         locked = datetime.fromisoformat(attempt["last"]) + timedelta(minutes=15)
         if datetime.now(timezone.utc) < locked:
-            raise HTTPException(status_code=429, detail="Terlalu banyak percobaan. Coba lagi dalam 15 menit.")
+            raise HTTPException(status_code=429, detail="Too many attempts. Try again in 15 minutes.")
         await db.login_attempts.delete_one({"identifier": ident})
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(body.password, user["password_hash"]):
@@ -135,7 +135,7 @@ async def login(body: LoginIn, request: Request, response: Response):
             {"$inc": {"count": 1}, "$set": {"last": datetime.now(timezone.utc).isoformat()}},
             upsert=True,
         )
-        raise HTTPException(status_code=401, detail="Email atau password salah")
+        raise HTTPException(status_code=401, detail="Wrong email or password")
     await db.login_attempts.delete_one({"identifier": ident})
     token = create_access_token(str(user["_id"]), email)
     response.set_cookie(key="access_token", value=token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
@@ -164,6 +164,9 @@ class WorkIn(BaseModel):
     client: str = ""
     description: str = ""
     image_url: str = ""
+    price: str = ""
+    discount: str = ""
+    gallery: List[str] = []
     tags: List[str] = []
     link: str = ""
     featured: bool = False
@@ -219,16 +222,18 @@ class Marketplace(BaseModel):
 
 
 DEFAULT_MARKETS = [
-    {"key": "behance", "name": "Behance", "url": "https://www.behance.net/", "handle": "[username-behance]", "blurb": "Studi kasus lengkap, proses tipografi & sistem identitas brand."},
-    {"key": "dribbble", "name": "Dribbble", "url": "https://dribbble.com/", "handle": "[username-dribbble]", "blurb": "Eksplorasi visual, glyph study & shot harian."},
-    {"key": "fiverr", "name": "Fiverr", "url": "https://www.fiverr.com/", "handle": "[username-fiverr]", "blurb": "Order custom: logotype, lettering & desain kemasan."},
-    {"key": "creativemarket", "name": "Creative Market", "url": "https://creativemarket.com/", "handle": "[username-creativemarket]", "blurb": "Lisensi font retail & paket aset desain."},
+    {"key": "dribbble", "name": "Dribbble", "url": "https://dribbble.com/fabfons", "handle": "fabfons", "blurb": "Visual explorations, glyph studies & daily shots."},
+    {"key": "behance", "name": "Behance", "url": "https://www.behance.net/khalifabdil", "handle": "khalifabdil", "blurb": "Full case studies, type process & brand identity systems."},
+    {"key": "graphicriver", "name": "GraphicRiver", "url": "https://graphicriver.net/user/fabons", "handle": "fabons", "blurb": "Fonts and graphic assets on Envato Market."},
+    {"key": "gumroad", "name": "Gumroad", "url": "https://fabons.gumroad.com", "handle": "fabons", "blurb": "Fonts and design assets, straight from the studio."},
+    {"key": "myfonts", "name": "MyFonts", "url": "https://www.myfonts.com/collections/fabons-foundry", "handle": "fabons-foundry", "blurb": "Fabons Foundry — retail font licenses."},
 ]
+HIDDEN_MARKETS = ["fiverr", "creativemarket"]
 
 
 @api.get("/marketplaces", response_model=List[Marketplace])
 async def list_markets():
-    docs = await db.marketplaces.find({}, {"_id": 0}).to_list(20)
+    docs = await db.marketplaces.find({"hidden": {"$ne": True}}, {"_id": 0, "hidden": 0}).to_list(20)
     order = [m["key"] for m in DEFAULT_MARKETS]
     return sorted(docs, key=lambda d: order.index(d["key"]) if d["key"] in order else 99)
 
@@ -243,6 +248,11 @@ async def update_market(key: str, body: Marketplace, admin: dict = Depends(get_c
     return data
 
 
+@api.get("/fonts")
+async def list_fonts():
+    return await db.fonts.find({}, {"_id": 0}).sort("order", 1).to_list(50)
+
+
 # ---------- uploads ----------
 ALLOWED = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp"}
 
@@ -251,10 +261,10 @@ ALLOWED = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif":
 async def upload(file: UploadFile = File(...), admin: dict = Depends(get_current_admin)):
     ext = (file.filename.rsplit(".", 1)[-1] if "." in file.filename else "").lower()
     if ext not in ALLOWED:
-        raise HTTPException(400, "Format harus JPG, PNG, GIF, atau WEBP")
+        raise HTTPException(400, "File must be JPG, PNG, GIF or WEBP")
     data = await file.read()
     if len(data) > 15 * 1024 * 1024:
-        raise HTTPException(400, "Maksimal 15MB")
+        raise HTTPException(400, "Max 15MB")
     path = f"{APP_NAME}/uploads/{uuid.uuid4()}.{ext}"
     try:
         result = put_object(path, data, ALLOWED[ext])
@@ -263,7 +273,7 @@ async def upload(file: UploadFile = File(...), admin: dict = Depends(get_current
             init_storage(force=True)
             result = put_object(path, data, ALLOWED[ext])
         else:
-            raise HTTPException(502, "Upload gagal")
+            raise HTTPException(502, "Upload failed")
     await db.files.insert_one({
         "storage_path": result["path"], "original_filename": file.filename,
         "content_type": ALLOWED[ext], "size": result.get("size"), "is_deleted": False,
@@ -292,22 +302,22 @@ app.add_middleware(
 
 SEED_WORKS = [
     {"title": "Vanguard Display", "category": "Typeface", "year": "2026", "client": "Fabons Type", "featured": True,
-     "description": "Contoh karya — typeface display kontras tinggi untuk headline editorial. Ganti dengan karyamu lewat panel admin.",
+     "description": "Sample work — high-contrast display typeface for editorial headlines. Replace it with your own work in the admin panel.",
      "image_url": "https://images.unsplash.com/photo-1610454059909-f9a5a6eb4e58?w=1600&q=80", "tags": ["Display", "Variable", "OpenType"]},
-    {"title": "Atelier Identity", "category": "Branding", "year": "2025", "client": "[Nama Klien]",
-     "description": "Contoh karya — sistem identitas visual lengkap dari logo, warna hingga brand book.",
+    {"title": "Atelier Identity", "category": "Branding", "year": "2025", "client": "[Client Name]",
+     "description": "Sample work — a complete visual identity system, from logo and colour to brand book.",
      "image_url": "https://images.unsplash.com/photo-1658863025658-4a259cc68fc9?w=1400&q=80", "tags": ["Logo", "Brand Book"]},
     {"title": "Letterform Riot", "category": "Poster", "year": "2025", "client": "Personal",
-     "description": "Contoh karya — seri poster eksperimental yang mengeksplorasi kurva serif.",
+     "description": "Sample work — an experimental poster series exploring serif curves.",
      "image_url": "https://images.unsplash.com/photo-1513909894411-7d7e04c28ecd?w=1400&q=80", "tags": ["Poster", "Experimental"]},
-    {"title": "Mono Box", "category": "Packaging", "year": "2024", "client": "[Nama Klien]",
-     "description": "Contoh karya — kemasan monokrom dengan tipografi presisi.",
+    {"title": "Mono Box", "category": "Packaging", "year": "2024", "client": "[Client Name]",
+     "description": "Sample work — monochrome packaging with precise typography.",
      "image_url": "https://images.unsplash.com/photo-1617050318658-a9a3175e34cb?w=1400&q=80", "tags": ["Packaging", "Print"]},
     {"title": "Buchdruck Specimen", "category": "Typeface", "year": "2024", "client": "Fabons Type",
-     "description": "Contoh karya — specimen book letterpress untuk keluarga font serif.",
+     "description": "Sample work — a letterpress specimen book for a serif font family.",
      "image_url": "https://images.unsplash.com/photo-1581080247486-57989c1f14ab?w=1400&q=80", "tags": ["Specimen", "Letterpress"]},
     {"title": "Grid Editorial", "category": "Poster", "year": "2024", "client": "Personal",
-     "description": "Contoh karya — layout editorial dengan diagram tipografi dan grid geometris.",
+     "description": "Sample work — an editorial layout with type diagrams and a geometric grid.",
      "image_url": "https://images.unsplash.com/photo-1655156871717-ccda8ae8274c?w=1400&q=80", "tags": ["Editorial", "Layout"]},
 ]
 

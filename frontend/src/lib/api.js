@@ -26,7 +26,7 @@ export const formatErr = (e) => {
   const d = e?.response?.data?.detail;
   if (typeof d === "string") return d;
   if (Array.isArray(d)) return d.map((x) => x?.msg).filter(Boolean).join(" ");
-  return e?.message || "Terjadi kesalahan";
+  return e?.message || "Something went wrong";
 };
 
 export const CONTACT = {

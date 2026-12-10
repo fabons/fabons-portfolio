@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, Eyebrow, EASE } from "@/components/Reveal";
 import { WorkModal } from "@/components/WorkModal";
-import { imgSrc } from "@/lib/api";
+import { CoverImg } from "@/components/CoverImg";
 
-const FILTERS = ["Semua", "Typeface", "Branding", "Poster", "Packaging", "Illustration"];
+const FILTERS = ["All", "Typeface", "Branding", "Poster", "Packaging", "Illustration"];
 // 6-slot pattern that tiles a 12-col grid with no gaps
 const SPANS = [
   "lg:col-span-7 lg:row-span-2",
@@ -16,19 +16,31 @@ const SPANS = [
   "lg:col-span-4",
 ];
 
-const Card = ({ w, i, onOpen }) => (
+const LAST_FIX = { 0: "lg:col-span-12 lg:row-span-2", 1: "lg:col-span-5 lg:row-span-2", 3: "lg:col-span-12", 4: "lg:col-span-8" };
+
+const Card = ({ w, i, last, onOpen }) => (
   <motion.button layout initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}
     transition={{ duration: 0.7, ease: EASE, delay: (i % 6) * 0.06 }}
     onClick={() => onOpen(w)} data-testid={`work-card-${w.id}`}
-    className={`group relative text-left overflow-hidden rounded-sm border border-zinc-800 hover:border-[#BBFF00]/70 bg-[#16161A] transition-colors duration-300 aspect-[4/3] lg:aspect-auto md:col-span-1 ${SPANS[i % 6]}`}>
+    className={`group relative text-left overflow-hidden rounded-sm border border-zinc-800 hover:border-[#BBFF00]/70 bg-[#16161A] transition-colors duration-300 aspect-[16/10] lg:aspect-auto md:col-span-1 ${last && LAST_FIX[i % 6] ? LAST_FIX[i % 6] : SPANS[i % 6]}`}>
     {w.image_url && (
-      <img src={imgSrc(w.image_url)} alt={w.title} loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover grayscale-[35%] group-hover:grayscale-0 group-hover:scale-[1.04] transition-[transform,filter] duration-700" />
+      <CoverImg src={w.image_url} alt={w.title}
+        className="group-hover:scale-[1.04] transition-transform duration-700" />
     )}
-    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
     <div className="absolute top-4 left-4 font-mono text-[11px] tracking-[0.2em] uppercase bg-black/60 backdrop-blur px-2.5 py-1 rounded-full text-zinc-200">
-      {String(i + 1).padStart(2, "0")} — {w.category}
+      {String(i + 1).padStart(2, "0")} — {w.category}{w.gallery?.length ? ` · ${w.gallery.length + 1} previews` : ""}
     </div>
+    {(w.price || w.discount) && (
+      <div className="absolute top-4 right-4 flex gap-1.5">
+        {w.discount && (
+          <span className="font-mono text-[11px] tracking-[0.15em] uppercase bg-[#FF2D55] text-white font-bold px-2.5 py-1 rounded-full" data-testid={`work-discount-${w.id}`}>{w.discount}</span>
+        )}
+        {w.price && (
+          <span className="font-mono text-[11px] tracking-[0.15em] uppercase bg-[#BBFF00] text-black font-bold px-2.5 py-1 rounded-full" data-testid={`work-price-${w.id}`}>From {w.price}</span>
+        )}
+      </div>
+    )}
     <div className="absolute left-5 right-5 bottom-5 flex items-end justify-between gap-4">
       <div>
         <h3 className="font-display text-xl sm:text-2xl font-bold leading-tight">{w.title}</h3>
@@ -42,10 +54,10 @@ const Card = ({ w, i, onOpen }) => (
 );
 
 export const Works = ({ works }) => {
-  const [filter, setFilter] = useState("Semua");
+  const [filter, setFilter] = useState("All");
   const [active, setActive] = useState(null);
-  const list = useMemo(() => (filter === "Semua" ? works : works.filter((w) => w.category === filter)), [works, filter]);
-  const filters = FILTERS.filter((f) => f === "Semua" || works.some((w) => w.category === f));
+  const list = useMemo(() => (filter === "All" ? works : works.filter((w) => w.category === filter)), [works, filter]);
+  const filters = FILTERS.filter((f) => f === "All" || works.some((w) => w.category === f));
 
   return (
     <section id="works" className="py-24 sm:py-32 lg:py-40" data-testid="works-section">
@@ -54,7 +66,7 @@ export const Works = ({ works }) => {
           <div>
             <Eyebrow n="01">Selected Works</Eyebrow>
             <h2 className="mt-6 font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-tighter leading-[0.9]">
-              Karya<span className="text-[#BBFF00]">.</span>
+              Works<span className="text-[#BBFF00]">.</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-2" data-testid="works-filter">
@@ -67,11 +79,11 @@ export const Works = ({ works }) => {
           </div>
         </Reveal>
         {list.length === 0 ? (
-          <p className="text-zinc-400 font-mono text-sm" data-testid="works-empty">Belum ada karya di kategori ini.</p>
+          <p className="text-zinc-400 font-mono text-sm" data-testid="works-empty">No works in this category yet.</p>
         ) : (
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[300px] gap-4 sm:gap-6 lg:grid-flow-dense">
             <AnimatePresence>
-              {list.map((w, i) => <Card key={w.id} w={w} i={i} onOpen={setActive} />)}
+              {list.map((w, i) => <Card key={w.id} w={w} i={i} last={i === list.length - 1} onOpen={setActive} />)}
             </AnimatePresence>
           </motion.div>
         )}

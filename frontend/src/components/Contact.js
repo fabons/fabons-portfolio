@@ -12,7 +12,7 @@ const ITEMS = [
 const Clock = () => {
   const [t, setT] = useState("");
   useEffect(() => {
-    const tick = () => setT(new Date().toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }));
+    const tick = () => setT(new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour12: false }));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
@@ -24,9 +24,9 @@ export const Contact = () => (
   <section id="contact" className="pt-24 sm:pt-32 lg:pt-40 border-t border-zinc-800 overflow-hidden" data-testid="contact-section">
     <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
       <Reveal>
-        <Eyebrow n="05">Kontak</Eyebrow>
+        <Eyebrow n="05">Contact</Eyebrow>
         <h2 className="mt-6 font-display text-4xl sm:text-7xl lg:text-[7rem] font-extrabold uppercase tracking-tighter leading-[0.88]">
-          Ada proyek?<br /><a href={CONTACT.waLink} target="_blank" rel="noreferrer" data-testid="contact-cta-link" className="text-[#BBFF00] hover:italic">Ayo ngobrol →</a>
+          Got a project?<br /><a href={CONTACT.waLink} target="_blank" rel="noreferrer" data-testid="contact-cta-link" className="text-[#BBFF00] hover:italic">Let's talk →</a>
         </h2>
       </Reveal>
       <div className="mt-16 grid md:grid-cols-3 border-t border-zinc-800">
@@ -46,7 +46,7 @@ export const Contact = () => (
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-4 justify-between font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
         <span>© {new Date().getFullYear()} Fabons — Indonesia</span>
         <Clock />
-        <a href="#top" data-testid="footer-back-to-top" className="inline-flex items-center gap-2 hover:text-white">Kembali ke atas <ArrowUp className="w-3.5 h-3.5" /></a>
+        <a href="#top" data-testid="footer-back-to-top" className="inline-flex items-center gap-2 hover:text-white">Back to top <ArrowUp className="w-3.5 h-3.5" /></a>
       </div>
       <div className="font-display font-extrabold uppercase text-outline leading-[0.75] tracking-tighter text-center text-[27vw] select-none -mb-[3vw]" aria-hidden>Fabons</div>
     </footer>

@@ -5,11 +5,11 @@ import { Logo } from "@/components/Logo";
 import { CONTACT } from "@/lib/api";
 
 const LINKS = [
-  ["Karya", "#works"],
-  ["Profil", "#about"],
+  ["Works", "#works"],
+  ["Profile", "#about"],
   ["Type Lab", "#typelab"],
   ["Marketplace", "#markets"],
-  ["Kontak", "#contact"],
+  ["Contact", "#contact"],
 ];
 
 export const Nav = () => {

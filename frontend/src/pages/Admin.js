@@ -31,9 +31,9 @@ const Login = ({ onDone }) => {
         <input className="admin-input" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} data-testid="admin-password-input" required />
         {err && <p className="text-sm text-red-400" data-testid="admin-login-error">{err}</p>}
         <button disabled={loading} data-testid="admin-login-button" className="w-full rounded-full bg-[#BBFF00] hover:bg-[#D4FF4D] text-black py-3 font-semibold transition-colors duration-200 disabled:opacity-60">
-          {loading ? "Masuk…" : "Masuk"}
+          {loading ? "Signing in…" : "Sign in"}
         </button>
-        <a href="/" className="block text-center font-mono text-xs text-zinc-400 hover:text-white" data-testid="admin-back-home">← Kembali ke situs</a>
+        <a href="/" className="block text-center font-mono text-xs text-zinc-400 hover:text-white" data-testid="admin-back-home">← Back to site</a>
       </form>
     </div>
   );
@@ -57,8 +57,8 @@ export default function Admin() {
 
   const logout = () => { setToken(null); setAuthed(false); };
   const remove = async (w) => {
-    if (!window.confirm(`Hapus "${w.title}"?`)) return;
-    try { await axios.delete(`${API}/works/${w.id}`, authHeaders()); toast.success("Karya dihapus"); load(); }
+    if (!window.confirm(`Delete "${w.title}"?`)) return;
+    try { await axios.delete(`${API}/works/${w.id}`, authHeaders()); toast.success("Work deleted"); load(); }
     catch (e) { toast.error(formatErr(e)); }
   };
 
@@ -71,18 +71,18 @@ export default function Admin() {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4 text-sm">
-            <a href="/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white" data-testid="admin-view-site">Lihat situs <ExternalLink className="w-4 h-4" /></a>
-            <button onClick={logout} className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white" data-testid="admin-logout-button"><LogOut className="w-4 h-4" /> Keluar</button>
+            <a href="/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white" data-testid="admin-view-site">View site <ExternalLink className="w-4 h-4" /></a>
+            <button onClick={logout} className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white" data-testid="admin-logout-button"><LogOut className="w-4 h-4" /> Log out</button>
           </div>
         </div>
       </header>
       <main className="max-w-6xl mx-auto px-5 py-12 space-y-16">
         <section>
           <div className="flex items-end justify-between mb-8">
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">Karya <span className="text-zinc-500">({works.length})</span></h1>
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">Works <span className="text-zinc-500">({works.length})</span></h1>
             <button onClick={() => setEditing({})} data-testid="admin-add-work-button"
               className="inline-flex items-center gap-2 rounded-full bg-[#BBFF00] hover:bg-[#D4FF4D] text-black px-5 py-2.5 font-semibold transition-colors duration-200">
-              <Plus className="w-4 h-4" /> Tambah
+              <Plus className="w-4 h-4" /> Add
             </button>
           </div>
           {editing && <WorkForm initial={editing} onCancel={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}

@@ -16,7 +16,7 @@ export const WorkList = ({ works, onEdit, onDelete }) => (
           </div>
           <div className="flex gap-1">
             <button onClick={() => onEdit(w)} className="p-2 hover:text-[#BBFF00]" aria-label="Edit" data-testid={`admin-edit-${w.id}`}><Pencil className="w-4 h-4" /></button>
-            <button onClick={() => onDelete(w)} className="p-2 hover:text-red-400" aria-label="Hapus" data-testid={`admin-delete-${w.id}`}><Trash2 className="w-4 h-4" /></button>
+            <button onClick={() => onDelete(w)} className="p-2 hover:text-red-400" aria-label="Delete" data-testid={`admin-delete-${w.id}`}><Trash2 className="w-4 h-4" /></button>
           </div>
         </div>
       </div>
